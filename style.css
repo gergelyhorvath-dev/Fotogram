@@ -1,0 +1,226 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0px;
+    background-color: black;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: #09212A;
+    height: 81px;
+    display: flex;
+    align-items: center;
+    padding-left: 49px;
+    gap: 5px;
+}
+
+header>img {
+    width: 40.55px;
+    height: 38.74px;
+}
+
+footer {
+    background-color: #09212A;
+    height: 128px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: 50% 50% 0 0 / 40px 40px 0 0;
+    margin-top: auto;
+
+
+}
+
+
+
+small-box>img {
+    width: 37.53px;
+    height: 30.54px;
+}
+
+small-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+
+}
+
+h1,
+h2,
+h3 {
+
+
+    color: #FFFFFF;
+}
+
+h1 {
+
+    text-align: center;
+    font-size: 32px;
+    font-weight: 600;
+    margin: 40px 0 30px;
+}
+
+
+h2 {
+    width: 165.88px;
+    height: 34.35px;
+
+
+}
+
+h3 {
+    font-size: 16px;
+}
+
+
+p {
+    font-family: Figtree;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 14px;
+
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #99ACB3;
+    text-align: center;
+
+}
+
+
+#gallery {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    max-width: 1170px;
+    margin: 40px auto;
+    padding: 0 20px;
+
+
+
+
+}
+
+.gallery-image {
+    width: 150px;
+    cursor: pointer;
+    height: 150px;
+    object-fit: cover;
+
+    border-radius: 16px;
+    border: 2px solid #124658;
+
+
+
+}
+
+.gallery-image:hover {
+    transform: scale(1.05);
+}
+
+.large-image {
+    width: auto;
+    display: block;
+
+}
+
+#large-image {
+
+    background-color: #09212A;
+    border-radius: 40px;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.close-button {
+
+
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    width: auto;
+    height: auto;
+
+
+}
+
+.close-button img {
+    width: 24px;
+    height: 24px;
+    display: block;
+
+}
+
+.picture-number {
+    color: #FFFFFF
+}
+
+.previous-arrow,
+.next-arrow {
+
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background-color: #1f2a30;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.previous-arrow>img,
+.next-arrow>img {
+    width: 21.58px;
+    height: 18.97px;
+
+}
+
+
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 48px;
+
+}
+
+@media (max-width:767px) {
+
+    #gallery {
+        grid-template-columns: repeat(3, 150px);
+        gap: 10px;
+        justify-content: center;
+    }
+}
+
+@media (min-width:768px) and (max-width:1199px) {
+
+    #gallery {
+        grid-template-columns: repeat(4, 150px);
+        gap: 15px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 520px) {
+    #gallery {
+        grid-template-columns: repeat(2, 150px);
+    }
+}
