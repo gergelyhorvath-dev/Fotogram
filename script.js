@@ -10,19 +10,24 @@ const images = [
     "./img/lost-temple.jpg",
     "./img/mystic-stone-circle.jpg",
     "./img/sea-cave.jpg",
-    "./img/secret-canyon.jpg"  
+    "./img/secret-canyon.jpg"
 ];
+const galerie = document.getElementById("gallery");
+const bild = document.getElementById("large-image");
+let currentIndex = 0;
 
-const Galerie = document.getElementById ("gallery");
 
-    for (let i=0; i<images.length; i++) {Galerie.innerHTML+= `<img src="${images[i]}" onclick="openImage(${i})" class="gallery-image">`
-                                        
+function renderGallery() {
+    for (let i = 0; i < images.length; i++) {
+        galerie.innerHTML += `<img src="${images[i]}" onclick="openImage(${i})" class="gallery-image">`
+    }
 }
+renderGallery();
 
-const Bild = document.getElementById ("large-image");
 function openImage(index) {
     currentIndex = index;
-     Bild.innerHTML= `<div class="dialog-header">
+    bild.innerHTML = `<div onclick="event.stopPropagation()">
+                      <div class="dialog-header">
                         <span>${images[index].split("/").pop().replace(".jpg", "")}</span>
                         <button onclick="closeImage()" class="close-button">
                                 <img src="./ikon/close.svg">
@@ -34,44 +39,45 @@ function openImage(index) {
                       <button onclick="previousImage()" class="previous-arrow"><img src="./ikon/Arrow-Left.svg"></button>
                       <span class="picture-number">${currentIndex + 1} / ${images.length}</span>
                       <button onclick="nextImage()" class="next-arrow"><img src="./ikon/Arrow-Right.svg"></button>
+                      </div>
                       </div>`
-     Bild.showModal();
+    bild.showModal();
 }
 
 function closeImage() {
-const close = document.getElementById ("large-image");
-close.close();
+    const close = document.getElementById("large-image");
+    close.close();
 }
 
 
-Bild.addEventListener("click", function(event) {
-    if (event.target === Bild) {
-        closeImage();
-    }
-});
 
-let currentIndex = 0;
+
 
 function nextImage() {
     currentIndex++;
-    
-    if (currentIndex===images.length){
-     currentIndex=0; }
-     openImage(currentIndex); }
-     
+
+    if (currentIndex === images.length) {
+        currentIndex = 0;
+    }
+    openImage(currentIndex);
+}
+
 
 function previousImage() {
-    currentIndex--; 
-    if (currentIndex===-1){
-     currentIndex=images.length-1; }
-     openImage(currentIndex); }
-
- document.addEventListener("keydown", function(event) {
+    currentIndex--;
+    if (currentIndex === -1) {
+        currentIndex = images.length - 1;
+    }
+    openImage(currentIndex);
+}
+/*Die beiden addEventListener für die Pfeiltasten habe ich erstmal drin gelassen, 
+weil ich nicht wusste, wie ich die Tastatur-Navigation anders lösen kann.*/
+document.addEventListener("keydown", function (event) {
     if (event.key === "ArrowRight") {
         nextImage();
     }
 });
-document.addEventListener("keydown", function(event) {
+document.addEventListener("keydown", function (event) {
     if (event.key === "ArrowLeft") {
         previousImage();
     }
