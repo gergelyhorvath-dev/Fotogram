@@ -31,11 +31,7 @@ footer {
     flex-direction: column;
     border-radius: 50% 50% 0 0 / 40px 40px 0 0;
     margin-top: auto;
-
-
 }
-
-
 
 small-box>img {
     width: 37.53px;
@@ -47,7 +43,6 @@ small-box {
     align-items: center;
     justify-content: center;
     height: 32px;
-
 }
 
 h1,
@@ -92,7 +87,6 @@ p {
 
 }
 
-
 #gallery {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -100,10 +94,6 @@ p {
     max-width: 1170px;
     margin: 40px auto;
     padding: 0 20px;
-
-
-
-
 }
 
 .gallery-image {
@@ -114,9 +104,6 @@ p {
 
     border-radius: 16px;
     border: 2px solid #124658;
-
-
-
 }
 
 .gallery-image:hover {
@@ -126,6 +113,7 @@ p {
 .large-image {
     width: auto;
     display: block;
+    margin: 16px 0;
 
 }
 
@@ -147,8 +135,6 @@ dialog::backdrop {
 }
 
 .close-button {
-
-
     border: none;
     background: none;
     padding: 0;
@@ -156,18 +142,22 @@ dialog::backdrop {
     width: auto;
     height: auto;
 
-
 }
 
 .close-button img {
     width: 24px;
     height: 24px;
     display: block;
-
 }
 
 .picture-number {
     color: #FFFFFF
+}
+
+.close-button,
+.previous-arrow,
+.next-arrow {
+    cursor: pointer;
 }
 
 .previous-arrow,
@@ -191,14 +181,11 @@ dialog::backdrop {
 
 }
 
-
-
 .navigation {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 48px;
-
 }
 
 @media (max-width:767px) {

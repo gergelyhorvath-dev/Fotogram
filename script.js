@@ -16,31 +16,33 @@ const galerie = document.getElementById("gallery");
 const bild = document.getElementById("large-image");
 let currentIndex = 0;
 
-
 function renderGallery() {
     for (let i = 0; i < images.length; i++) {
-        galerie.innerHTML += `<img src="${images[i]}" onclick="openImage(${i})" class="gallery-image">`
+        galerie.innerHTML += `
+        <img src="${images[i]}" alt="${images[i].split("/").pop().replace(".jpg", "")}" onclick="openImage(${i})" class="gallery-image">`
     }
 }
 renderGallery();
 
+function getDialogTemplate(index) {
+    return `<div onclick="event.stopPropagation()">
+           <div class="dialog-header">
+           <span>${images[index].split("/").pop().replace(".jpg", "")}</span>
+           <button onclick="closeImage()" class="close-button">
+           <img src="./ikon/close.svg">
+           </button>
+           </div>
+           <img src="${images[index]}" alt="${images[index].split("/").pop().replace(".jpg", "")}" class="large-image">
+           <div class="navigation">
+           <button onclick="previousImage()" class="previous-arrow"><img src="./ikon/Arrow-Left.svg"></button>
+           <span class="picture-number">${currentIndex + 1} / ${images.length}</span>
+           <button onclick="nextImage()" class="next-arrow"><img src="./ikon/Arrow-Right.svg"></button>
+           </div>
+           </div>`}
+
 function openImage(index) {
     currentIndex = index;
-    bild.innerHTML = `<div onclick="event.stopPropagation()">
-                      <div class="dialog-header">
-                        <span>${images[index].split("/").pop().replace(".jpg", "")}</span>
-                        <button onclick="closeImage()" class="close-button">
-                                <img src="./ikon/close.svg">
-                            </button>
-                      </div>
-                      <img src="${images[index]}" class="large-image">
-
-                      <div class="navigation">
-                      <button onclick="previousImage()" class="previous-arrow"><img src="./ikon/Arrow-Left.svg"></button>
-                      <span class="picture-number">${currentIndex + 1} / ${images.length}</span>
-                      <button onclick="nextImage()" class="next-arrow"><img src="./ikon/Arrow-Right.svg"></button>
-                      </div>
-                      </div>`
+    bild.innerHTML = getDialogTemplate(index);
     bild.showModal();
 }
 
@@ -48,10 +50,6 @@ function closeImage() {
     const close = document.getElementById("large-image");
     close.close();
 }
-
-
-
-
 
 function nextImage() {
     currentIndex++;
@@ -62,7 +60,6 @@ function nextImage() {
     openImage(currentIndex);
 }
 
-
 function previousImage() {
     currentIndex--;
     if (currentIndex === -1) {
@@ -70,15 +67,3 @@ function previousImage() {
     }
     openImage(currentIndex);
 }
-/*Die beiden addEventListener für die Pfeiltasten habe ich erstmal drin gelassen, 
-weil ich nicht wusste, wie ich die Tastatur-Navigation anders lösen kann.*/
-document.addEventListener("keydown", function (event) {
-    if (event.key === "ArrowRight") {
-        nextImage();
-    }
-});
-document.addEventListener("keydown", function (event) {
-    if (event.key === "ArrowLeft") {
-        previousImage();
-    }
-});
